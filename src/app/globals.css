@@ -1,0 +1,74 @@
+@import "@fontsource-variable/newsreader/opsz.css";
+@import "@fontsource-variable/newsreader/opsz-italic.css";
+@import "@fontsource-variable/instrument-sans";
+@import "tailwindcss";
+
+/* Starting (red) values. ScrollAtmosphere rewrites these as you scroll. */
+:root {
+  --mark-top: #c4243f;
+  --mark-bottom: #c4243f;
+  --bg: #12030a;
+  --surface: #22060f;
+  --line: #4a1a26;
+  --accent: #e0687c;
+  --red: 1;
+  --green: 0;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-ink: #ece8e1;
+  --color-muted: #b4ada6;
+  --font-serif: "Newsreader Variable", Georgia, serif;
+  --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
+}
+
+html { background: var(--bg); }
+body { @apply font-sans text-ink antialiased; overflow-x: clip; }
+::selection { background: #ece8e1; color: #000; }
+:focus-visible { outline: 2px solid #ece8e1; outline-offset: 4px; }
+section[id], footer[id] { scroll-margin-top: 1rem; }
+
+@layer components {
+  .shell { width: 100%; max-width: 82rem; margin-inline: auto; padding-inline: clamp(1.5rem, 5vw, 4rem); }
+  .section { padding-block: clamp(6rem, 13vw, 11rem); }
+  .display { @apply font-serif; font-weight: 300; line-height: 1.04; letter-spacing: -0.022em; text-wrap: balance; }
+  .heading { font-size: clamp(2.75rem, 5.4vw, 4.75rem); }
+  .row { @apply grid gap-4 border-t border-line py-12 lg:grid-cols-12; }
+  .nav-link { @apply text-sm text-muted transition-colors hover:text-ink; background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat; padding-block: .4rem; transition: background-size .4s, color .3s; }
+  .nav-link:hover { background-size: 100% 1px; }
+  .button { @apply inline-flex cursor-pointer items-center border border-ink/35 px-7 py-3.5 text-sm transition-colors duration-500 hover:border-ink; }
+  .button-solid { @apply border-ink bg-ink text-black hover:bg-transparent hover:text-ink; }
+  .field { @apply block text-sm text-muted; }
+  .field :is(input, textarea, select) { @apply mt-2 block w-full border-0 border-b border-line bg-transparent py-3 text-base text-ink transition-colors focus:border-ink; }
+  .field select option { background: #111; }
+}
+
+/* Restrained architectural lighting: a red source and a green source that trade places. */
+.atmosphere { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.light { position: absolute; inset: -20%; animation: drift 28s ease-in-out infinite alternate; }
+.light-red {
+  opacity: var(--red);
+  background:
+    radial-gradient(ellipse 45% 50% at 50% 28%, rgb(122 14 38 / .42), transparent 70%),
+    radial-gradient(ellipse 40% 35% at 18% 85%, rgb(74 8 28 / .5), transparent 70%);
+}
+.light-green {
+  opacity: var(--green);
+  background:
+    radial-gradient(ellipse 45% 50% at 70% 32%, rgb(14 104 72 / .34), transparent 70%),
+    radial-gradient(ellipse 40% 40% at 24% 80%, rgb(9 66 43 / .5), transparent 70%);
+}
+/* Around the midpoint both lights overlap at partial strength. */
+@keyframes drift { to { transform: translate3d(3%, -2%, 0) scale(1.06); } }
+
+.hero-mark { animation: settle 1.4s cubic-bezier(.2, .7, .1, 1) both; }
+@keyframes settle { from { opacity: 0; clip-path: inset(0 0 100% 0); } to { opacity: 1; clip-path: inset(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
