@@ -10,10 +10,18 @@
       "featured": true
     }
   ],
-  "notes": [],
+  "notes": [
+    {
+      "id": "8b769c56-cbd3-4754-b49d-a61c59ea28be",
+      "title": "Advance Nifty 50",
+      "kind": "Market observation",
+      "date": "2026-12-27",
+      "body": "today I observe this in market"
+    }
+  ],
   "contact": {
-    "email": "",
-    "youtube": "",
+    "email": "pushpendertanwar81@gmail.com",
+    "youtube": "https://www.youtube.com/@advanceoptions",
     "linkedin": "",
     "x": "",
     "github": ""

@@ -2,6 +2,8 @@ import "server-only";
 import { promises as fs } from "fs";
 import path from "path";
 import type { Content, Enquiry } from "./types";
+import type { AtlasNode } from "./atlas/types";
+import { seed } from "./atlas/seed";
 
 const EMPTY: Content = {
   videos: [],
@@ -53,3 +55,10 @@ export const getContent = async () => ({ ...EMPTY, ...(await read<Partial<Conten
 export const saveContent = (content: Content) => write("content", content);
 export const getEnquiries = () => read<Enquiry[]>("enquiries", []);
 export const saveEnquiries = (list: Enquiry[]) => write("enquiries", list);
+
+// Market Atlas
+export const getAtlas = async () => (await read<AtlasNode[] | null>("atlas", null)) ?? seed();
+export const saveAtlas = (nodes: AtlasNode[]) => write("atlas", nodes);
+export type StoredFile = { type: string; data: string };
+export const getFile = (id: string) => read<StoredFile | null>(`file-${id}`, null);
+export const saveFile = (id: string, value: StoredFile) => write(`file-${id}`, value);

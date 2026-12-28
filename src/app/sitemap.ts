@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: process.env.SITE_URL ?? "http://localhost:3000" }];
+  const base = process.env.SITE_URL ?? "http://localhost:3000";
+  return [{ url: base }, { url: `${base}/atlas` }];
 }

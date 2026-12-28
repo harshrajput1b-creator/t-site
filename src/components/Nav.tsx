@@ -1,19 +1,24 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Mark } from "./Mark";
 
 const LINKS = [
-  ["About", "#about"],
-  ["Research", "#research"],
-  ["Media", "#media"],
-  ["Contact", "#contact"],
+  ["About", "/#about"],
+  ["Research", "/#research"],
+  ["Atlas", "/atlas"],
+  ["Media", "/#media"],
+  ["Contact", "/#contact"],
 ];
 
 export function Nav() {
   const [open, setOpen] = useState(false);
   const [solid, setSolid] = useState(false);
+  const home = usePathname() === "/";
+  // Plain anchors on the homepage keep its smooth scrolling.
+  const to = (href: string) => (home && href.startsWith("/#") ? href.slice(1) : href);
 
   useEffect(() => {
     const onScroll = () => setSolid(window.scrollY > 40);
@@ -34,13 +39,13 @@ export function Nav() {
       }`}
     >
       <nav aria-label="Main" className="shell flex h-18 items-center justify-between">
-        <a href="#top" aria-label="T, back to top" className="py-2">
+        <a href={home ? "#top" : "/"} aria-label="T, home" className="py-2">
           <Mark className="h-8 w-auto" />
         </a>
         <ul className="hidden gap-10 md:flex">
           {LINKS.map(([label, href]) => (
             <li key={href}>
-              <a href={href} className="nav-link">{label}</a>
+              <a href={to(href)} className="nav-link">{label}</a>
             </li>
           ))}
         </ul>
@@ -66,7 +71,7 @@ export function Nav() {
           >
             {LINKS.map(([label, href]) => (
               <li key={href} className="border-t border-line">
-                <a href={href} onClick={() => setOpen(false)} className="block py-4 font-serif text-2xl">
+                <a href={to(href)} onClick={() => setOpen(false)} className="block py-4 font-serif text-2xl">
                   {label}
                 </a>
               </li>

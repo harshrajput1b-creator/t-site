@@ -31,3 +31,13 @@ Without Upstash, content cannot be saved on Vercel.
 ## Security notes
 Use a long, unique admin password. Login and enquiry limits are per server instance; add your host's
 firewall rate limiting if the site gets attention.
+
+## Market Atlas
+- Public map: /atlas. Studio: /admin/atlas (same password as /admin).
+- A sample map is included. Check every description, then edit or delete as you like.
+- **Save draft** keeps changes private. **Preview** shows drafts to you only. **Publish** makes that topic public.
+- A topic appears only when its parents are published. Archive hides a topic and everything inside it.
+- Reordering with the arrows applies immediately.
+- Uploads: PNG, JPG, WEBP or PDF up to 3 MB, kept in the same storage as the rest of the site. Link larger files.
+  Upstash free plans have a storage limit, so keep uploads small.
+- Back up `data/` (or your Upstash database) now and then.
