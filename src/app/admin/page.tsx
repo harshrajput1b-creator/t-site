@@ -60,6 +60,7 @@ export default async function Admin() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="display text-4xl">Content admin</h1>
         <div className="flex gap-4">
+          <a href="/admin/journal" className="button button-solid">Market Journal studio</a>
           <a href="/admin/atlas" className="button button-solid">Market Atlas studio</a>
           <a href="/" className="button">View site</a>
           <form action={logout}><button className="button">Sign out</button></form>

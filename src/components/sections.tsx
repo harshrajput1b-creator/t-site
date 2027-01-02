@@ -15,7 +15,7 @@ export function Hero() {
         Practical trading education from Pushpender, built on experience, patience and an honest view of risk.
       </p>
       <div className="mt-10 flex flex-wrap justify-center gap-4">
-        <a href="#research" className="button button-solid">Explore the learning path</a>
+        <a href="#research" className="button button-solid">Open the market journal</a>
         <a href="#media" className="button">Watch the videos</a>
       </div>
     </section>
@@ -83,33 +83,10 @@ export function Turn() {
   );
 }
 
-const METHOD = [
-  ["Observe", "Watch how the market actually behaves before forming an opinion about it."],
-  ["Understand", "Build practical understanding in a clear order, not from scattered information."],
-  ["Practise", "Apply each lesson with patience and discipline, without rushing to act."],
-  ["Review", "Examine decisions and mistakes honestly, and carry the lesson forward."],
-];
-
-export function Research({ notes }: { notes: Note[] }) {
+export function Research({ notes, journal }: { notes: Note[]; journal: React.ReactNode }) {
   return (
     <section id="research" className="shell section">
-      <div className="grid gap-12 lg:grid-cols-12">
-        <h2 data-reveal className="display heading lg:col-span-6">A clear path, step by step.</h2>
-        <p data-reveal className="max-w-[52ch] leading-loose text-muted lg:col-span-5 lg:col-start-8">
-          Trading is easier to learn in a clear order. The path begins with observation and returns, again and
-          again, to honest review. It offers structure, not a guarantee of results.
-        </p>
-      </div>
-
-      <ol className="mt-20 grid border-t border-line sm:grid-cols-2 lg:grid-cols-4">
-        {METHOD.map(([title, body], i) => (
-          <li key={title} data-reveal className="border-b border-line py-10 sm:pr-8">
-            <span className="font-serif text-lg text-accent">{i + 1}</span>
-            <h3 className="mt-6 font-serif text-3xl">{title}</h3>
-            <p className="mt-4 leading-relaxed text-muted">{body}</p>
-          </li>
-        ))}
-      </ol>
+      {journal}
 
       <h3 data-reveal className="display mt-28 text-4xl">Insights and market observations</h3>
       {notes.length === 0 ? (

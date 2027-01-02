@@ -3,6 +3,7 @@ import { promises as fs } from "fs";
 import path from "path";
 import type { Content, Enquiry } from "./types";
 import type { AtlasNode } from "./atlas/types";
+import type { Entry } from "./journal/types";
 import { seed } from "./atlas/seed";
 
 const EMPTY: Content = {
@@ -62,3 +63,7 @@ export const saveAtlas = (nodes: AtlasNode[]) => write("atlas", nodes);
 export type StoredFile = { type: string; data: string };
 export const getFile = (id: string) => read<StoredFile | null>(`file-${id}`, null);
 export const saveFile = (id: string, value: StoredFile) => write(`file-${id}`, value);
+
+// Market Journal
+export const getJournal = () => read<Entry[]>("journal", []);
+export const saveJournal = (entries: Entry[]) => write("journal", entries);

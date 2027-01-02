@@ -41,3 +41,10 @@ firewall rate limiting if the site gets attention.
 - Uploads: PNG, JPG, WEBP or PDF up to 3 MB, kept in the same storage as the rest of the site. Link larger files.
   Upstash free plans have a storage limit, so keep uploads small.
 - Back up `data/` (or your Upstash database) now and then.
+
+## Market Journal
+- Calendar: homepage, Research section. Studio: /admin/journal (same password).
+- Select a date, write, **Preview**, then **Publish**. One entry per date.
+- **Save draft** on a published entry keeps the old public version until you publish again.
+- Images: PNG, JPG or WEBP. Large screenshots are resized before upload.
+- Entries are stored with the rest of the site (`data/` locally, Upstash online).
